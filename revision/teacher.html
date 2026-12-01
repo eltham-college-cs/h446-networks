@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year 12 Topic Test Revision · Teacher</title>
+<style>
+:root{--navy9:#0A1B2E;--navy7:#163351;--navy5:#2A5A8C;--navy1:#D7E3EF;--gold5:#C89B3C;--gold3:#E3C783;--gold7:#8A6520;--paper:#F7F8FA;--ink:#1A1D21;--muted:#555D68;--line:#E3E8EF;--frame:#B9C3CF;--ok:#1F7A4D;--okbg:#E6F4EC;--bad:#B3261E;--badbg:#FCE9E7;--warn:#8A5A00;--warnbg:#FDF1D9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Georgia,serif;color:var(--navy9);font-weight:400;margin:0}
+code,pre,.mono{font-family:ui-monospace,Consolas,"Courier New",monospace}
+code{overflow-wrap:anywhere;background:#EEF2F7;border-radius:4px;padding:1px 5px;font-size:.93em;color:var(--navy9)}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px 80px}
+header.top{background:var(--navy9);color:#fff;padding:22px 0 26px}
+header.top .wrap{padding-bottom:0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--gold3);text-transform:uppercase}
+header.top h1{color:#fff;font-size:clamp(30px,5vw,46px);margin:6px 0 10px}
+header.top p{color:var(--navy1);margin:0;max-width:780px}
+.idrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.idrow label{display:flex;flex-direction:column;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--gold3)}
+.idrow input{margin-top:4px;padding:8px 10px;border-radius:8px;border:1px solid var(--navy5);background:var(--navy7);color:#fff;font:inherit;min-width:220px}
+nav.sticky{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(10,27,46,.06)}
+nav.sticky .wrap{padding-bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-top:8px;padding-bottom:8px}
+nav.sticky a{text-decoration:none;font-weight:700;font-size:14px;color:var(--navy9);border:1.5px solid var(--frame);border-radius:999px;padding:3px 11px;background:#fff}
+nav.sticky a.done{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+nav.sticky .tot{margin-left:auto;font-weight:700;font-size:14px;color:var(--navy7)}
+.strip{margin:26px 0 12px;padding:16px 20px;border-radius:14px;background:var(--navy9);color:#fff;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center}
+.strip .letter{grid-row:span 2;width:54px;height:54px;border-radius:27px;background:var(--gold5);color:var(--navy9);font:700 28px/54px Georgia,serif;text-align:center}
+.strip h2{color:#fff;font-size:28px}
+.strip .meta{color:var(--gold3);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tip{border-left:6px solid var(--gold5);background:var(--warnbg);border-radius:8px;padding:10px 14px;margin:0 0 14px}
+.tip b.tag{display:block;font-size:12px;letter-spacing:.08em;color:var(--warn)}
+section.act{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+section.act>header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+section.act>header h3{font-size:22px;margin-right:6px}
+.num{display:inline-block;min-width:34px;height:30px;padding:0 8px;border-radius:15px;background:var(--gold5);color:var(--navy9);text-align:center;line-height:30px;font-weight:700;font-size:14px}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:999px;background:var(--navy1);color:var(--navy9)}
+.pill.t{background:var(--navy9);color:var(--gold3)}
+.howto{color:var(--muted);font-size:15px;margin:0 0 10px}
+.q{font-size:18px;margin:0 0 10px}
+table.grid{border-collapse:collapse;width:100%}
+table.grid th{background:var(--navy9);color:#fff;text-align:left;padding:8px 10px;font-size:14px}
+table.grid td{border-top:1px solid var(--line);padding:7px 8px;vertical-align:middle}
+table.grid td.ans{width:300px}
+table.grid{table-layout:auto}table.grid td{overflow-wrap:anywhere;min-width:0}
+.para{font-size:18px;line-height:2.2;margin:0 0 6px}
+select.blank{font:inherit;font-weight:700;color:var(--navy9);padding:4px 6px;border-radius:6px;border:2px solid var(--navy5);background:#fff;max-width:100%}
+select.blank.right,input.line.right{border-color:var(--ok);background:var(--okbg);color:var(--ok);opacity:1}
+select.blank.wrong,input.line.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad);opacity:1}
+.corr{display:inline-block;margin:2px 0 0 6px;font-size:14px;font-weight:700;color:var(--ok)}
+.why{font-size:14px;color:var(--muted);margin-top:3px}
+textarea,input.line{width:100%;font:inherit;font-size:16px;border:1px solid var(--frame);border-radius:8px;padding:8px 10px;background:#FBFCFD;color:var(--ink);resize:vertical}
+input.line{border-width:2px;border-color:var(--navy5);font-weight:700}
+textarea.code{font:15px/1.5 ui-monospace,Consolas,monospace;tab-size:2;white-space:pre;overflow:auto}
+textarea:focus,input:focus,select:focus{outline:3px solid var(--gold3);outline-offset:1px}
+pre.code{background:var(--navy9);color:#EAF0F7;border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.5;overflow:auto;margin:0 0 12px}
+ol.order{list-style:none;margin:0 0 6px;padding:0;counter-reset:s}
+ol.order li{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--navy5);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+ol.order li::before{counter-increment:s;content:counter(s);display:inline-block;min-width:28px;height:28px;border-radius:14px;background:var(--navy9);color:var(--gold3);text-align:center;line-height:28px;font-weight:700}
+ol.order li .txt{flex:1}
+ol.order li button{border:1px solid var(--frame);background:var(--paper);border-radius:6px;width:36px;height:32px;cursor:pointer;font-size:15px}
+ol.order li.right{border-color:var(--ok);background:var(--okbg)}
+ol.order li.wrong{border-color:var(--bad);background:var(--badbg)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+button.btn{font:inherit;font-weight:700;border-radius:8px;padding:8px 16px;cursor:pointer;border:1px solid var(--navy9);background:var(--navy9);color:#fff}
+button.btn:disabled{opacity:.45;cursor:default}
+button.btn.gold{background:var(--gold5);border-color:var(--gold5);color:var(--navy9)}
+button.btn.line{background:transparent;color:#fff;border-color:#fff}
+.fb{font-weight:700}.fb.good{color:var(--ok)}.fb.meh{color:var(--warn)}.fb.bad{color:var(--bad)}
+.marks{margin-left:auto;font-weight:700;color:var(--navy7);font-size:15px}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.box label{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--gold7);text-transform:uppercase;margin-bottom:2px}
+.box .hint{font-size:14px;color:var(--muted);margin:0 0 5px}
+.model{display:none;margin-top:10px;border:2px solid var(--ok);background:var(--okbg);border-radius:10px;padding:10px 14px;font-size:15px}
+.model b.tag{display:block;font-size:12px;letter-spacing:.08em;color:var(--ok)}
+.model pre{white-space:pre-wrap;margin:6px 0;font-size:14px}
+body.models .model{display:block}
+.finish{background:var(--navy9);color:#fff;border-radius:14px;padding:22px;margin-top:22px}
+.finish h2{color:#fff}.finish p{color:var(--navy1)}
+#tbar{background:var(--gold5);color:var(--navy9);padding:10px 0;font-weight:700}
+#tbar .wrap{padding-bottom:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#tbar input{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--navy9)}
+@media (max-width:720px){
+  section.act{padding:14px 12px}
+  table.grid thead{display:none}
+  table.grid tr{display:block;border-top:2px solid var(--line);padding:6px 0}
+  table.grid td{display:block;border:0;padding:3px 4px}
+  table.grid td.ans{width:auto}
+  .strip h2{font-size:22px}
+  nav.sticky .tot{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="kicker">Year 12 · OCR H446 · 1.2.3, 1.3.3 and 1.3.4 · Teacher version</div>
+  <h1>Topic Test Revision</h1>
+  <p>Seven sections, one per topic in the test. Auto-marked activities count your <b>first try</b>, then show corrections. Exam questions are marked by your teacher. It saves on this device as you work. At the end, press <b>Export to PDF</b> and attach the file to the Teams assignment.</p>
+  <div class="idrow">
+    <label>YOUR NAME<input id="stuName" autocomplete="name" placeholder="First and last name"></label>
+    <label>CLASS<input id="stuClass" placeholder="e.g. 12X/Cs1"></label>
+  </div>
+</div></header>
+<nav class="sticky"><div class="wrap"><span id="navlinks" style="display:contents"></span><span class="tot" id="tot"></span></div></nav>
+<main class="wrap" id="main"></main>
+<script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.14.0/dist/html2pdf.bundle.min.js" integrity="sha384-EaWTV/aVUkLz3tfwg3+5ycX7Q/d9ET9ruOKUgUuFIRUCfzHO1eo2J62a844iWPmY" crossorigin="anonymous"></script>
+<script>
+"use strict";
+window.TEACHER_ENC = {"salt":"h446-y12-revision-teacher","iv":"FrcswTld9HCL2w4w","ct":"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"};
+/* Year 12 topic test revision: content */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const c = s => `<code>${esc(s)}</code>`;
+const PS = ["Packet switching","Circuit switching"];
+const CS = ["Client-side","Server-side"];
+const MODELS = ["Waterfall","Spiral","Agile","Extreme programming (XP)","Rapid application development (RAD)"];
+
+const SECTIONS = [
+{ id:"A", title:"Software development methodologies", spec:"1.2.3 · about 8 minutes",
+  tip:"Name the feature of the methodology, then say why it helps <b>this</b> project. A feature on its own is only half the answer.",
+  acts:[
+  { id:"a1", type:"sel", title:"Which methodology?", opts:MODELS, head:["Description","Methodology"], items:[
+    ["Each stage is finished and signed off before the next one starts. The output of one stage is the input to the next.","Waterfall","Waterfall is linear: analysis, design, implementation, testing, installation, each completed in turn."],
+    ["Every loop includes risk analysis, and a prototype is built and evaluated each time round.","Spiral","Risk analysis in every loop is the feature that identifies the spiral model."],
+    ["Pair programming, with code tested constantly and released very often.","Extreme programming (XP)","Pair programming and very frequent releases are XP practices."],
+    ["Prototypes are built quickly in time-limited workshops with users. The requirements can start out vague.","Rapid application development (RAD)","RAD is built around fast prototypes and user workshops."],
+    ["A family of methods that deliver working software in short iterations and welcome changing requirements.","Agile","Agile is the family. XP is one agile method."],
+    ["Best suited to a very large, expensive project where things going wrong must be predicted and managed.","Spiral","Large, high-risk projects justify the cost of specialist risk analysis."],
+  ]},
+  { id:"a2", type:"sel", title:"Best fit for the project", opts:["Waterfall","Spiral","Extreme programming (XP)","Rapid application development (RAD)"], head:["Project","Best fit"], items:[
+    ["Control software for railway signals. The requirements are fixed, fully understood and every stage must be documented for the safety regulator.","Waterfall","Fixed, well-understood requirements and heavy documentation suit waterfall."],
+    ["A small team builds a booking app. The client sits with the team every day, requirements change weekly and code quality matters.","Extreme programming (XP)","A client on site, changing requirements and a focus on code quality point to XP."],
+    ["A new national air-traffic system: huge, expensive, with many unknowns. A failure late on would wreck the budget.","Spiral","Size, cost and unknowns mean risk must be managed in every loop."],
+    ["A data-entry screen for an office. The users cannot say what they want until they see something on screen.","Rapid application development (RAD)","Users who need to see it first are served by quick prototypes."],
+  ]},
+  { id:"a3", type:"cloze", title:"Drawbacks", parts:[
+    "In the waterfall model a change to the requirements late on is ",["expensive","cheap","impossible to notice"],", because earlier stages have to be redone, and the user sees very little until ",["the end of the project","the first week","each daily meeting"],". The spiral model needs people skilled in ",["risk analysis","pair programming","graphic design"],", which makes it costly for small projects. XP needs a representative of the ",["client","hardware supplier","regulator"]," to be available throughout. RAD works badly for ",["very large projects","projects with a strong user interface","small teams"],", where prototypes cannot be built quickly."]},
+  { id:"a4", type:"written", marks:4, title:"Exam question", rows:7,
+    q:"A games studio with six programmers is making a mobile game. Players will try early versions and the design is expected to change a lot.<br><b>Explain two reasons why extreme programming (XP) is suitable for this project.</b>",
+    hint:"Two reasons. For each: the XP feature, then why it helps this studio." },
+  ]},
+
+{ id:"B", title:"Network fundamentals, standards and protocols", spec:"1.3.3 · about 8 minutes",
+  tip:"A one-mark answer needs a purpose or consequence. Not “a switch uses MAC addresses” but “a switch uses MAC addresses <b>so</b> a frame only goes to the intended device”.",
+  acts:[
+  { id:"b1", type:"sel", title:"Who am I? Network hardware", opts:["Hub","Switch","Router","Network interface card (NIC)","Wireless access point (WAP)"], head:["Clue","Device"], items:[
+    ["I send each frame only to the port of the device with the matching MAC address.","Switch","A switch learns which MAC address is on which port."],
+    ["I forward packets between different networks using IP addresses.","Router","Routers join networks and route by IP address."],
+    ["I repeat whatever I receive out of every one of my ports.","Hub","A hub cannot filter: everything goes everywhere."],
+    ["I connect one device to the network medium and I hold its MAC address.","Network interface card (NIC)","The MAC address belongs to the NIC."],
+    ["I let wireless devices join a wired LAN.","Wireless access point (WAP)","A WAP bridges Wi-Fi devices onto the wired network."],
+  ]},
+  { id:"b2", type:"cloze", title:"MAC, IP, LAN and WAN", parts:[
+    "A MAC address is ",["48","32","128"]," bits long, written in ",["hexadecimal","denary","binary only"],", and is given to the network interface card by the ",["manufacturer","router","internet service provider"],". An IP address ",["can change when the device joins a different network","never changes","is the same for every device on a LAN"],". A WAN covers a large geographical area and normally uses ",["infrastructure owned by third parties","cabling owned by the organisation itself","Bluetooth"],"."]},
+  { id:"b3", type:"sel", title:"Which protocol?", opts:["HTTP","HTTPS","FTP","SMTP","POP3","IMAP"], head:["Situation","Protocol"], items:[
+    ["Paying for trainers on a shopping website.","HTTPS","Card details must be encrypted in transit."],
+    ["A web designer uploads fifty image files to the hosting company’s file server.","FTP","FTP transfers files to and from a file server."],
+    ["Your mail app sends a message to your provider’s mail server.","SMTP","SMTP pushes mail towards and between mail servers."],
+    ["You read the same inbox on a phone and a laptop, and both show which emails are read.","IMAP","IMAP keeps mail on the server and keeps devices in sync."],
+    ["One PC downloads all the email and it is removed from the server.","POP3","POP3 downloads to one device and normally deletes from the server."],
+    ["Loading an old page that the browser labels “Not secure”.","HTTP","No encryption, so plain HTTP."],
+  ]},
+  { id:"b4", type:"written", marks:3, title:"Exam question", rows:6,
+    q:"<b>Explain the difference between a standard and a protocol, and give one reason why standards matter to hardware manufacturers.</b>",
+    hint:"Three marks: what a standard is, what a protocol is, why standards matter." },
+  ]},
+
+{ id:"C", title:"TCP/IP, DNS and switching", spec:"1.3.3 · about 9 minutes",
+  tip:"One layer, one job, one thing it adds. Keep the transport layer (ports, segments) and the internet layer (IP addresses, routing) apart.",
+  acts:[
+  { id:"c1", type:"sel", title:"Which layer of the TCP/IP stack?", opts:["Application","Transport","Internet","Link"], head:["Statement","Layer"], items:[
+    ["HTTP, FTP and SMTP work at this layer.","Application","Application protocols talk to the software the user runs."],
+    ["Splits the data into segments and adds port numbers and sequence numbers.","Transport","Segments, ports and sequence numbers are transport-layer jobs."],
+    ["Adds the source and destination IP addresses.","Internet","IP addressing happens at the internet layer."],
+    ["Adds MAC addresses and puts the bits onto the cable or radio.","Link","The link layer deals with the physical connection to the next device."],
+    ["TCP works at this layer.","Transport","TCP is a transport protocol."],
+    ["A router uses this layer’s address to decide where to send a packet next.","Internet","Routers read the destination IP address."],
+  ]},
+  { id:"c2", type:"order", title:"Put the DNS lookup in order", howto:"Use the arrows to put the steps in order for a first visit to www.nhs.uk.", steps:[
+    "The browser asks a DNS resolver (usually at the ISP) for the IP address of www.nhs.uk.",
+    "The resolver has no cached answer, so it asks a root name server.",
+    "The root server replies with the address of the .uk top-level domain server.",
+    "The .uk server replies with the address of the authoritative name server for nhs.uk.",
+    "The authoritative name server replies with the IP address of www.nhs.uk.",
+    "The resolver caches the answer and passes the IP address to the browser, which contacts the web server.",
+  ], start:[3,5,1,0,2,4] },
+  { id:"c3", type:"sel", title:"Packet or circuit switching?", opts:PS, head:["Statement","Type"], items:[
+    ["A dedicated path is set up before any data is sent and is held for the whole conversation.","Circuit switching",""],
+    ["Data is split into pieces that can each take a different route.","Packet switching",""],
+    ["Pieces can arrive out of order and are put back together using sequence numbers.","Packet switching",""],
+    ["If one link fails part-way through, the rest of the data is simply sent another way.","Packet switching","Each packet is routed independently, so a failed link is avoided."],
+    ["Capacity is wasted while nobody is sending, because the path stays reserved.","Circuit switching","The reserved path cannot be shared, even when silent."],
+    ["Data always arrives in order with a steady delay.","Circuit switching","Everything follows the same path."],
+  ]},
+  { id:"c4", type:"written", marks:6, title:"Exam question", rows:10,
+    q:"A browser on a laptop sends a request for a page to a web server.<br><b>Describe how the layers of the TCP/IP stack work together to send the request.</b>",
+    hint:"Go down the stack on the laptop, layer by layer. Say what each layer adds. Finish with what happens at the server." },
+  ]},
+
+{ id:"D", title:"Network security and threats", spec:"1.3.3 · about 7 minutes",
+  tip:"Pair every threat with a measure that stops <b>that</b> threat. Anti-virus software does nothing against SQL injection.",
+  acts:[
+  { id:"d1", type:"sel", title:"Name the threat", opts:["Virus","Spyware","Phishing","Pharming","Denial of service (DoS)","SQL injection"], head:["What happened","Threat"], items:[
+    ["An email that looks like it is from the bank asks you to follow a link and confirm your password.","Phishing","Phishing tricks the person into giving information away."],
+    ["You type the correct address, but a poisoned DNS record takes you to a fake copy of the site.","Pharming","Pharming redirects you even when you type the right address."],
+    ["Thousands of infected computers flood a web server with requests so real customers cannot get through.","Denial of service (DoS)","Many machines at once makes it a distributed attack (DDoS)."],
+    ["Someone types ' OR 1=1 -- into the username box of a login form.","SQL injection","The input is crafted to change the SQL query the server runs."],
+    ["A hidden program records every key you press and sends the log to a stranger.","Spyware","Spyware gathers information without the user knowing."],
+    ["Code attached to a document copies itself into other files each time the document is opened.","Virus","A virus attaches to a host file and self-replicates."],
+  ]},
+  { id:"d2", type:"sel", title:"Name the defence", opts:["Firewall","Proxy server","Encryption","Anti-malware software","Strong password policy"], head:["What it does","Defence"], items:[
+    ["Checks packets coming in and going out against a set of rules, such as port number or IP address, and blocks those that fail.","Firewall",""],
+    ["Sits between the users and the internet and makes requests on their behalf, so their own IP addresses stay hidden.","Proxy server",""],
+    ["Makes intercepted data meaningless to anyone without the key.","Encryption",""],
+    ["Compares files with a database of known signatures and quarantines any match.","Anti-malware software",""],
+    ["Makes guessing by brute force take far too long to be practical.","Strong password policy",""],
+  ]},
+  { id:"d3", type:"cloze", title:"Stopping SQL injection", parts:[
+    "SQL injection works when text typed by the user is treated as ",["part of the SQL command","an encrypted password","a network packet"],". It is prevented by ",["parameterised queries and validating the input","installing anti-virus software","using a longer password"],"."]},
+  { id:"d4", type:"written", marks:4, title:"Exam question", rows:7,
+    q:"An online shop keeps its customers’ accounts in a database. Customers log in through a form on the shop’s website.<br><b>Describe two threats to the shop’s data and, for each, one measure that reduces the risk.</b>",
+    hint:"Threat 1 and its measure, then threat 2 and its measure. Link each to the shop." },
+  ]},
+
+{ id:"E", title:"HTML, CSS and JavaScript", spec:"1.3.4 · Appendix 5d · about 12 minutes",
+  tip:"In code questions, trace with real values before you answer, and copy names exactly: JavaScript is case-sensitive and CSS spells it <code>color</code>.",
+  acts:[
+  { id:"e1", type:"sel", title:"Pick the right code", head:["What is needed","Code"], items:[
+    ["A CSS selector for the one element that has "+c('id="menu"'),"#menu","# matches an id.",["menu","#menu",".menu"]],
+    ["A CSS selector for every element that has "+c('class="infoBox"'),".infoBox",". matches a class.",["infoBox","#infoBox",".infoBox"]],
+    ["The HTML tag that starts a numbered list","<ol>","ol is ordered (numbers), ul is unordered (bullets).",["<ul>","<ol>","<li>"]],
+    ["The attribute that tells an image which file to show","src","href is for links, alt is the replacement text.",["href","src","alt"]],
+    ["The HTML tag that attaches an external style sheet","<link>","link goes in the head with rel and href.",["<a>","<script>","<link>"]],
+    ["The JavaScript output method that replaces the contents of one chosen element","innerHTML","alert shows a pop-up, document.write writes into the page.",["alert","document.write","innerHTML"]],
+  ]},
+  { id:"e2", type:"typed", title:"Trace the code", howto:"No running it. Trace by hand, then type your answers.",
+    code:`let stock = [4, 0, 7, 2];
+let low = 0;
+for (let i = 0; i < stock.length; i++) {
+  if (stock[i] < 3) {
+    low = low + 1;
+  }
+}
+document.write("Low: " + low);`,
+    items:[
+    ["Write exactly what appears on the page.",["Low: 2"],"Only 0 and 2 are less than 3, so low is 2."],
+    ["The condition is changed to "+c("stock[i] <= 4")+". What number is now shown after “Low: ”?",["3"],"4, 0 and 2 all pass the test."],
+    ["In JavaScript, what does "+c('"CINEMA".substring(1, 4)')+" return?",["INE"],"Start at index 1, stop before index 4."],
+  ]},
+  { id:"e3", type:"sel", title:"OCR pseudocode to JavaScript", head:["Pseudocode","JavaScript"], items:[
+    [c("elseif"),"else if","Two words in JavaScript.",["elif","else if","elseif"]],
+    [c("x MOD 2"),"x % 2","% gives the remainder.",["x / 2","x % 2","x mod 2"]],
+    [c("a AND b"),"a && b","",["a & b","a and b","a && b"]],
+    [c("for i = 0 to 9"),"for (let i = 0; i <= 9; i++)","“to 9” includes 9.",["for (let i = 0; i < 9; i++)","for (let i = 0; i <= 9; i++)","for (let i = 0; i = 9; i++)"]],
+  ]},
+  { id:"e4", type:"sel", title:"What kind of error?", opts:["Syntax error","Runtime error","Logic error"], head:["Code","Error"], items:[
+    [c("if (age < 12 {"),"Syntax error","A bracket is missing, so the rules of the language are broken and nothing runs."],
+    [c('document.getElementById("reslt").innerHTML = msg;')+" when no element has the id reslt","Runtime error","The code is valid but crashes when it runs, because no element is found."],
+    [c("total = total - marks[i];")+" in a function that should add up the marks","Logic error","It runs without a crash but gives the wrong answer."],
+  ]},
+  { id:"e5", type:"written", marks:2, title:"Write a CSS rule", rows:4, code:true,
+    q:"<b>Write a CSS rule for an external style sheet</b> that gives every element with the class <code>warning</code> red text and a solid border.",
+    hint:"Selector, braces, then one declaration per line." },
+  { id:"e6", type:"written", marks:4, title:"Write a JavaScript function", rows:10, code:true,
+    q:"<code>words</code> is an array of strings.<br><b>Write a JavaScript function <code>countLong(words)</code></b> that returns how many of the strings have more than 5 characters.<br><code>countLong([\"router\", \"hub\", \"switch\", \"firewall\"])</code> returns 3.",
+    hint:"Counter, loop over every element, condition, return after the loop." },
+  { id:"e7", type:"written", marks:2, title:"Amend the code", rows:3, code:true,
+    pre:`function isAdult(age) {
+  if (age = 18) {
+    return true;
+  } else {
+    return false;
+  }
+}`,
+    q:"This function should return true for anyone aged 18 or over, but it returns true for every age.<br><b>Rewrite the incorrect line, and state whether this is a syntax, runtime or logic error.</b>",
+    hint:"The corrected line, then the type of error." },
+  ]},
+
+{ id:"F", title:"Search engines, PageRank and where code runs", spec:"1.3.4 · about 9 minutes",
+  tip:"Indexing is the part candidates answer worst. Say what the index stores and why that makes a search fast.",
+  acts:[
+  { id:"f1", type:"order", title:"From crawl to results", howto:"Use the arrows to put the stages in order.", steps:[
+    "Web crawlers follow links from page to page, fetching every page they find.",
+    "The words and metadata from each page are added to the index.",
+    "A user types a query into the search box.",
+    "The search engine looks up the words of the query in the index to find matching pages.",
+    "The matching pages are ranked using PageRank and other factors.",
+    "The results page is shown, highest ranked first.",
+  ], start:[4,2,0,5,3,1] },
+  { id:"f2", type:"cloze", title:"The PageRank formula", pre:"PR(A) = (1 − d) + d × ( PR(T1)/C(T1) + … + PR(Tn)/C(Tn) )", parts:[
+    "d is the ",["damping factor","degree of the node","download speed"],", normally about ",["0.85","0.15","8.5"],". T1 to Tn are the pages that ",["link to page A","page A links to","have the same keywords as page A"],". C(T1) is the number of ",["outbound links on page T1","inbound links to page T1","words on page T1"],". The damping factor models the chance that a random surfer ",["keeps clicking links rather than jumping to a random page","closes the browser","types the address correctly"],"."]},
+  { id:"f3", type:"sel", title:"Client-side or server-side?", opts:CS, head:["Statement","Where"], items:[
+    ["Checking a password against the hash stored in the database.","Server-side","The database and the stored hashes must stay on the server."],
+    ["Showing “this field is required” the instant the user leaves a box empty.","Client-side","No round trip to the server, so the feedback is immediate."],
+    ["Animating a drop-down menu.","Client-side","Purely about the display in the browser."],
+    ["Working out the total cost of an order just before taking payment.","Server-side","Anything the user could tamper with for gain must be done on the server."],
+    ["Where PHP code runs.","Server-side","PHP runs on the web server and the browser only sees its output."],
+    ["Code here can be read, changed or switched off by the user.","Client-side","The user controls the browser."],
+  ]},
+  { id:"f4", type:"written", marks:3, title:"Exam question", rows:6,
+    q:"<b>Explain why a search engine builds an index instead of searching the web each time a query arrives.</b>",
+    hint:"What the index stores, when it is built, and why that helps." },
+  { id:"f5", type:"written", marks:4, title:"Exam question", rows:7,
+    q:"A ticket website lets a customer type how many tickets they want (1 to 6). The number is checked by JavaScript in the browser and checked again by code on the server.<br><b>Explain why both checks are used.</b>",
+    hint:"Two marks for the browser check, two for the server check." },
+  ]},
+
+{ id:"G", title:"Extended response: plan it", spec:"9-mark question · plan only · about 5 minutes",
+  tip:"Marks were lost in the 1.2 test when answers were broad but never mentioned the scenario. Every knowledge point needs a “for the club, this means…”.",
+  acts:[
+  { id:"g1", type:"plan", marks:6, title:"Plan the answer",
+    q:"A sports club lets members book courts and pay through its website, from home or over the club’s Wi-Fi.<br><b>Discuss the threats to the club’s network and data, and the measures the club should take.</b> [9]<br><span style=\"font-size:15px;color:#555D68\">You are planning, not writing the essay. Your plan is marked out of 6.</span>",
+    boxes:[
+      ["k","Knowledge (AO1)","Three threats and three measures, as bullet points.",5],
+      ["a","Application to the club (AO2)","For each point: what it means for members, bookings, payments or the Wi-Fi.",5],
+      ["j","Judgement (AO3)","Which measures matter most for a small club, and why? Is any single measure enough?",4],
+      ["o","Your opening sentence","Write the first sentence of the essay in full.",2],
+    ]},
+  ]},
+];
+
+const RAG_OPTS = ["Red: I need to relearn this","Amber: I know parts of it","Green: I am confident"];
+
+
+/* Year 12 topic test revision: engine */
+const TEACHER = !!window.TEACHER_ENC;
+const KEY = TEACHER ? "h446-y12-revision-teacher-v1" : "h446-y12-revision-v1";
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { S = {}; }
+S.val = S.val || {}; S.first = S.first || {}; S.order = S.order || {};
+let saveT = null;
+function save(){ clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }, 120); }
+function saveNow(){ clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+addEventListener("pagehide", saveNow);
+
+const ACTS = SECTIONS.flatMap(s => s.acts.map(a => (a.sec = s.id, a)));
+const AUTO = ACTS.filter(a => ["sel","cloze","typed","order"].includes(a.type));
+const WRIT = ACTS.filter(a => a.type === "written" || a.type === "plan");
+const norm = s => String(s || "").replace(/["'“”‘’\s.]/g, "");
+const sortOpts = o => [...new Set(o)].sort((x, y) => x.localeCompare(y));
+
+/* each auto activity as a list of parts: {key, ans, label} */
+function parts(a){
+  if (a.type === "sel") return a.items.map((it, i) => ({key:`${a.id}-${i}`, ans:it[1], label:it[0], why:it[2]}));
+  if (a.type === "typed") return a.items.map((it, i) => ({key:`${a.id}-${i}`, ans:it[1][0], accept:it[1], label:it[0], why:it[2]}));
+  if (a.type === "cloze") return a.parts.filter(p => typeof p !== "string").map((p, i) => ({key:`${a.id}-${i}`, ans:p[0]}));
+  if (a.type === "order") return a.steps.map((t, i) => ({key:`${a.id}-${i}`, ans:i, label:t}));
+  return [];
+}
+const total = a => parts(a).length;
+function orderOf(a){ return S.order[a.id] || a.start; }
+function results(a){
+  if (a.type === "order") return orderOf(a).map((v, i) => v === i);
+  return parts(a).map(p => p.accept ? p.accept.map(norm).includes(norm(S.val[p.key])) : S.val[p.key] === p.ans);
+}
+function firstScore(a){ const f = S.first[a.id]; return [f ? f.filter(Boolean).length : 0, total(a)]; }
+const sumScores = list => list.reduce((s, a) => { const r = firstScore(a); return [s[0] + r[0], s[1] + r[1]]; }, [0, 0]);
+
+/* ------------------------------------------------------------- build */
+function selectHtml(key, opts){ return `<select class="blank" data-val="${key}"><option value="">……</option>${opts.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}</select>`; }
+function actBody(a){
+  let h = a.howto ? `<p class="howto">${a.howto}</p>` : "";
+  if (a.type === "sel"){
+    h += `<table class="grid"><thead><tr><th>${a.head[0]}</th><th>${a.head[1]}</th></tr></thead><tbody>`
+      + a.items.map((it, i) => `<tr><td>${it[0]}<div class="why" data-why="${a.id}-${i}"></div></td><td class="ans">${selectHtml(`${a.id}-${i}`, it[3] || a.opts)}</td></tr>`).join("") + `</tbody></table>`;
+  } else if (a.type === "cloze"){
+    let k = 0;
+    h += (a.pre ? `<pre class="code">${esc(a.pre)}</pre>` : "") + `<p class="para">` + a.parts.map(p => typeof p === "string" ? esc(p) : selectHtml(`${a.id}-${k++}`, sortOpts(p))).join("") + `</p>`;
+  } else if (a.type === "typed"){
+    h += `<pre class="code">${esc(a.code)}</pre><table class="grid"><thead><tr><th>Question</th><th>Your answer</th></tr></thead><tbody>`
+      + a.items.map((it, i) => `<tr><td>${"abc"[i]}) ${it[0]}<div class="why" data-why="${a.id}-${i}"></div></td><td class="ans"><input class="line mono" data-val="${a.id}-${i}" autocomplete="off" spellcheck="false"></td></tr>`).join("") + `</tbody></table>`;
+  } else if (a.type === "order"){
+    h += `<ol class="order" data-order="${a.id}"></ol><div class="why" data-why="${a.id}"></div>`;
+  } else if (a.type === "written"){
+    h += `<p class="q">${a.q}</p>` + (a.pre ? `<pre class="code">${esc(a.pre)}</pre>` : "")
+      + `<p class="howto">${a.hint}</p><textarea data-val="${a.id}" rows="${a.rows}" class="${a.code ? "code" : ""}" ${a.code ? 'spellcheck="false" autocapitalize="off"' : ""} placeholder="Type your answer here"></textarea>`;
+  } else if (a.type === "plan"){
+    h += `<p class="q">${a.q}</p><div class="boxes">` + a.boxes.map(b => `<div class="box"><label>${b[1]}</label><p class="hint">${b[2]}</p><textarea data-val="${a.id}-${b[0]}" rows="${b[3]}"></textarea></div>`).join("") + `</div>`;
+  }
+  if (AUTO.includes(a)) h += `<div class="bar"><button class="btn" data-check="${a.id}">Check my answers</button><span class="fb" id="fb-${a.id}" aria-live="polite"></span></div>`;
+  else h += `<div class="model" data-model="${a.id}"><b class="tag">MODEL ANSWER AND MARK POINTS</b><div></div></div>`;
+  return h;
+}
+function build(){
+  const main = $("#main");
+  let h = `<section class="act" id="sec-0"><header><span class="num">0</span><h3>Before you start: how confident are you?</h3><span class="pill">2 MINUTES</span></header>
+    <p class="howto">Be honest. You will rate yourself again at the end.</p>
+    <table class="grid"><thead><tr><th>Topic</th><th>Before</th></tr></thead><tbody>${SECTIONS.slice(0, 6).map(s => `<tr><td><b>${s.id}</b> · ${s.title}</td><td class="ans">${selectHtml("ragb-" + s.id, RAG_OPTS)}</td></tr>`).join("")}</tbody></table></section>`;
+  SECTIONS.forEach(s => {
+    const auto = s.acts.filter(a => AUTO.includes(a)).reduce((n, a) => n + total(a), 0), wr = s.acts.filter(a => WRIT.includes(a)).reduce((n, a) => n + a.marks, 0);
+    h += `<div class="strip" id="sec-${s.id}"><div class="letter">${s.id}</div><h2>${s.title}</h2><div class="meta">${s.spec}${auto ? ` · ${auto} auto-marked` : ""} · ${wr} teacher-marked</div></div>`;
+    h += `<div class="tip"><b class="tag">EXAMINER TIP</b>${s.tip}</div>`;
+    s.acts.forEach((a, i) => {
+      const w = WRIT.includes(a);
+      h += `<section class="act" id="act-${a.id}"><header><span class="num">${s.id}${i + 1}</span><h3>${a.title}</h3><span class="pill${w ? " t" : ""}">${w ? "TEACHER-MARKED" : "AUTO-MARKED · FIRST TRY COUNTS"}</span><span class="marks">[${w ? a.marks : total(a)} mark${(w ? a.marks : total(a)) === 1 ? "" : "s"}]</span></header>${actBody(a)}</section>`;
+    });
+  });
+  h += `<section class="act" id="sec-end"><header><span class="num">✓</span><h3>After: how confident are you now?</h3></header>
+    <table class="grid"><thead><tr><th>Topic</th><th>After</th></tr></thead><tbody>${SECTIONS.slice(0, 6).map(s => `<tr><td><b>${s.id}</b> · ${s.title}</td><td class="ans">${selectHtml("raga-" + s.id, RAG_OPTS)}</td></tr>`).join("")}</tbody></table>
+    <div class="box" style="margin-top:12px"><label>My revision targets before the test</label><p class="hint">Name the two things you will revise first, and how.</p><textarea data-val="targets" rows="3"></textarea></div></section>`;
+  h += `<section class="finish"><h2>Finished? Export your workbook</h2><p>Check your name is at the top. <b>Export to PDF</b> downloads a file with every answer and your scores. Attach it to the Teams assignment.</p>
+    <div class="bar"><button class="btn gold" id="exportBtn">⬇ Export to PDF</button><button class="btn line" id="printBtn">Print instead</button><button class="btn line" id="wipeBtn" style="color:#E3C783;border-color:#E3C783">Clear everything</button></div>
+    <p id="status" style="margin:10px 0 0">Your answers save on this device as you work.</p></section>`;
+  main.innerHTML = h;
+  $("#navlinks").innerHTML = SECTIONS.map(s => `<a href="#sec-${s.id}" data-nav="${s.id}">${s.id}</a>`).join("");
+  AUTO.filter(a => a.type === "order").forEach(renderOrder);
+}
+function renderOrder(a){
+  const ol = $(`[data-order="${a.id}"]`), locked = !!S.first[a.id], f = S.first[a.id];
+  ol.innerHTML = orderOf(a).map((v, i) => `<li class="${locked ? (f[i] ? "right" : "wrong") : ""}"><span class="txt">${esc(a.steps[v])}</span>${locked ? "" : `<button data-mv="${a.id}:${i}:-1" aria-label="Move up" ${i === 0 ? "disabled" : ""}>▲</button><button data-mv="${a.id}:${i}:1" aria-label="Move down" ${i === a.steps.length - 1 ? "disabled" : ""}>▼</button>`}</li>`).join("");
+  if (locked && f.includes(false)) $(`[data-why="${a.id}"]`).innerHTML = `<b>Correct order:</b><ol>${a.steps.map(t => `<li>${esc(t)}</li>`).join("")}</ol>`;
+}
+/* lock an activity after its first check and show corrections */
+function lock(a){
+  const f = S.first[a.id]; if (!f) return;
+  if (a.type === "order") renderOrder(a);
+  else parts(a).forEach((p, i) => {
+    const el = $(`[data-val="${p.key}"]`); if (!el) return;
+    el.disabled = true; el.classList.add(f[i] ? "right" : "wrong");
+    if (!f[i]){
+      if (!el.nextElementSibling || !el.nextElementSibling.classList.contains("corr")) el.insertAdjacentHTML("afterend", `<span class="corr">✓ ${esc(p.ans)}</span>`);
+      const w = $(`[data-why="${p.key}"]`); if (w && p.why) w.textContent = p.why;
+    }
+  });
+  const b = $(`[data-check="${a.id}"]`); if (b) b.disabled = true;
+  const r = firstScore(a), fb = $("#fb-" + a.id);
+  fb.textContent = `First try: ${r[0]} / ${r[1]}` + (r[0] === r[1] ? " ✓" : " · corrections are shown in green");
+  fb.className = "fb " + (r[0] === r[1] ? "good" : "meh");
+}
+function check(a){
+  if (S.first[a.id]) return;
+  if (a.type !== "order"){
+    const blank = parts(a).filter(p => !String(S.val[p.key] || "").trim()).length;
+    if (blank){ const fb = $("#fb-" + a.id); fb.textContent = `Answer every part first: ${blank} still blank. Your first try is the one that counts.`; fb.className = "fb bad"; return; }
+  } else if (!S.order[a.id]) S.order[a.id] = a.start.slice();
+  S.first[a.id] = results(a); saveNow(); lock(a); progress();
+}
+function progress(){
+  const t = sumScores(AUTO), done = AUTO.filter(a => S.first[a.id]).length;
+  $("#tot").textContent = `Auto-marked: ${t[0]} / ${t[1]} · ${done} of ${AUTO.length} checked`;
+  SECTIONS.forEach(s => { const l = $(`[data-nav="${s.id}"]`), au = s.acts.filter(a => AUTO.includes(a)); l.classList.toggle("done", au.length > 0 && au.every(a => S.first[a.id])); });
+}
+function wire(){
+  $$("[data-val]").forEach(el => {
+    const k = el.dataset.val;
+    if (S.val[k] != null) el.value = S.val[k];
+    const h = () => { S.val[k] = el.value; save(); };
+    el.addEventListener("input", h); el.addEventListener("change", h);
+  });
+  $$("textarea.code").forEach(t => t.addEventListener("keydown", e => {
+    if (e.key !== "Tab" || e.shiftKey) return;
+    e.preventDefault(); const s = t.selectionStart; t.setRangeText("  ", s, t.selectionEnd, "end"); t.dispatchEvent(new Event("input"));
+  }));
+  $("#stuName").value = S.name || ""; $("#stuClass").value = S.cls || "";
+  $("#stuName").addEventListener("input", e => { S.name = e.target.value; save(); });
+  $("#stuClass").addEventListener("input", e => { S.cls = e.target.value; save(); });
+  document.addEventListener("click", e => {
+    const c = e.target.closest("[data-check]"), m = e.target.closest("[data-mv]");
+    if (c) check(ACTS.find(a => a.id === c.dataset.check));
+    if (m){
+      const [id, i, d] = m.dataset.mv.split(":"), a = ACTS.find(x => x.id === id), o = orderOf(a).slice(), j = +i + +d;
+      [o[+i], o[j]] = [o[j], o[+i]]; S.order[id] = o; save(); renderOrder(a);
+    }
+  });
+  AUTO.forEach(lock); progress();
+}
+
+/* ------------------------------------------------------------- report */
+function reportHtml(){
+  const name = (S.name || "").trim() || "(no name)", cls = (S.cls || "").trim();
+  const OK = '<span style="color:#1F7A4D">✓</span>', NO = '<span style="color:#B3261E">✗</span>', red = t => `<span style="color:#B3261E">${t}</span>`;
+  const cell = (t, x = "") => `<td style="border:1px solid #B9C3CF;padding:4px 6px;vertical-align:top;${x}">${t}</td>`;
+  const th = (t, x = "") => `<th style="border:1px solid #0A1B2E;background:#0A1B2E;color:#fff;padding:4px 6px;text-align:left;font-size:9.5pt;${x}">${t}</th>`;
+  const tbl = inner => `<table style="border-collapse:collapse;width:100%;font-size:9.5pt">${inner}</table>`;
+  const blk = inner => `<div style="page-break-inside:avoid;padding-top:9px">${inner}</div>`;
+  const h3 = (t, r) => `<div style="font-weight:bold;color:#0A1B2E;font-size:11pt;margin-bottom:3px">${t}${r ? `<span style="float:right;font-weight:normal;font-size:9.5pt;color:#555D68">${r}</span>` : ""}</div>`;
+  const txt = (k, code) => { const v = (S.val[k] || "").replace(/\s+$/, ""); return v.trim() ? `<div style="white-space:pre-wrap;${code ? "font-family:Courier New,monospace;font-size:9.5pt" : ""}">${esc(v)}</div>` : red("(not answered)"); };
+  const plain = s => String(s).replace(/<br>/g, " ");
+  const rag = k => { const v = S.val[k] || ""; const col = v.startsWith("Red") ? "#B3261E" : v.startsWith("Amber") ? "#8A5A00" : v.startsWith("Green") ? "#1F7A4D" : "#555D68"; return `<b style="color:${col}">${v ? v.split(":")[0] : "–"}</b>`; };
+  const autoT = sumScores(AUTO), wrT = WRIT.reduce((n, a) => n + a.marks, 0);
+  let h = `<div style="font-family:Arial,sans-serif;color:#1A1D21;font-size:10.5pt;line-height:1.38;padding:3mm">`;
+  h += `<div style="background:#0A1B2E;color:#fff;padding:10px 14px;border-radius:6px"><div style="font-size:9pt;letter-spacing:.1em;color:#E3C783;font-weight:bold">YEAR 12 · OCR H446 · TOPIC TEST REVISION</div><div style="font-family:Georgia,serif;font-size:20pt">Revision workbook: 1.2.3, 1.3.3 and 1.3.4</div><div style="font-size:11pt;color:#D7E3EF">${esc(name)}${cls ? " · " + esc(cls) : ""} · exported ${new Date().toLocaleString("en-GB")}</div></div>`;
+  h += blk(tbl(`<tr>${th("Section")}${th("Auto-marked (first try)", "width:26%")}${th("Teacher mark", "width:18%")}${th("Confidence before → after", "width:24%")}</tr>`
+    + SECTIONS.map(s => { const au = s.acts.filter(a => AUTO.includes(a)), r = sumScores(au), w = s.acts.filter(a => WRIT.includes(a)).reduce((n, a) => n + a.marks, 0), nd = au.filter(a => !S.first[a.id]).length;
+        return `<tr>${cell(`<b>${s.id}</b> · ${s.title}`)}${cell(au.length ? `${r[0]} / ${r[1]}${nd ? " " + red(`(${nd} not checked)`) : ""}` : "–")}${cell(`&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/ ${w}`)}${cell(s.id === "G" ? "–" : `${rag("ragb-" + s.id)} → ${rag("raga-" + s.id)}`)}</tr>`; }).join("")
+    + `<tr>${cell("<b>Total</b>")}${cell(`<b>${autoT[0]} / ${autoT[1]}</b>`)}${cell(`<b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/ ${wrT}</b>`)}${cell(`<b>Overall:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/ ${autoT[1] + wrT}</b>`)}</tr>`));
+  h += blk(tbl(`<tr>${th("Teacher feedback · WWW", "width:50%")}${th("EBI / next step")}</tr><tr>${cell("", "height:22mm")}${cell("", "height:22mm")}</tr>`)
+    + `<div style="margin-top:5px"><b>My revision targets:</b> ${(S.val.targets || "").trim() ? esc(S.val.targets) : red("(not written)")}</div>`);
+  SECTIONS.forEach(s => {
+    h += `<div data-keep="1" style="page-break-inside:avoid;page-break-after:avoid;padding-top:12px"><div style="font-family:Georgia,serif;color:#0A1B2E;font-size:15pt;border-bottom:2px solid #C89B3C;padding-bottom:2px">${s.id} · ${s.title}</div></div>`;
+    s.acts.forEach((a, i) => {
+      const n = `${s.id}${i + 1} · ${a.title}`;
+      if (AUTO.includes(a)){
+        const f = S.first[a.id], r = firstScore(a), sc = f ? `First try: <b>${r[0]} / ${r[1]}</b>` : red("Not checked: 0 / " + r[1]);
+        let body;
+        if (a.type === "cloze"){
+          let k = 0;
+          body = (a.pre ? `<div style="font-family:Courier New,monospace;font-size:9.5pt;margin-bottom:3px">${esc(a.pre)}</div>` : "") + `<div>` + a.parts.map(p => { if (typeof p === "string") return esc(p); const v = S.val[`${a.id}-${k}`] || "", ok = f && f[k]; k++; return `<b><u>${v ? esc(v) : red("____")}</u></b> ${f ? (ok ? OK : NO + ` <span style="color:#1F7A4D">[${esc(p[0])}]</span>`) : ""}`; }).join("") + `</div>`;
+        } else if (a.type === "order"){
+          body = tbl(`<tr>${th("Student’s order")}${th("", "width:8%")}</tr>` + orderOf(a).map((v, j) => `<tr>${cell(`${j + 1}. ${esc(a.steps[v])}`)}${cell(f ? (f[j] ? OK : NO + ` (${v + 1})`) : "")}</tr>`).join(""));
+        } else {
+          body = (a.code ? `<div style="font-family:Courier New,monospace;font-size:9pt;white-space:pre-wrap;background:#F1F4F8;padding:5px;margin-bottom:3px">${esc(a.code)}</div>` : "")
+            + tbl(`<tr>${th(a.type === "typed" ? "Question" : a.head[0])}${th("Student’s answer", "width:30%")}${th("Correct answer", "width:24%")}</tr>` + parts(a).map((p, j) => { const v = S.val[p.key] || ""; return `<tr>${cell(p.label)}${cell(v ? `${esc(v)} ${f ? (f[j] ? OK : NO) : ""}` : red("(blank)"))}${cell(f && !f[j] ? esc(p.ans) : "")}</tr>`; }).join(""));
+        }
+        h += blk(h3(n, sc) + body);
+      } else if (a.type === "written"){
+        h += blk(h3(n, `Mark: _______ / ${a.marks}`) + `<div style="color:#555D68;font-size:9.5pt;margin-bottom:3px">${plain(a.q)}</div>` + (a.pre ? `<div style="font-family:Courier New,monospace;font-size:9pt;white-space:pre-wrap;background:#F1F4F8;padding:5px;margin-bottom:3px">${esc(a.pre)}</div>` : "") + `<div style="border:1px solid #B9C3CF;padding:6px;min-height:14mm">${txt(a.id, a.code)}</div>`);
+      } else {
+        h += blk(h3(n, `Mark: _______ / ${a.marks}`) + `<div style="color:#555D68;font-size:9.5pt;margin-bottom:3px">${plain(a.q)}</div>` + a.boxes.map(b => `<div style="margin-top:4px"><b>${b[1]}</b><div style="border:1px solid #B9C3CF;padding:6px">${txt(`${a.id}-${b[0]}`)}</div></div>`).join(""));
+      }
+    });
+  });
+  return (h + `</div>`).replace(/<code>/g, '<span style="font-family:Courier New,monospace;font-weight:bold">').replace(/<\/code>/g, "</span>");
+}
+function fileName(){ const n = (S.name || "student").trim().replace(/[^\w\- ]+/g, "").replace(/\s+/g, "-") || "student"; return `Y12-Topic-Test-Revision-${n}.pdf`; }
+function say(msg){ const p = $("#status"); p.textContent = msg; p.style.color = "#E3C783"; }
+function printReport(){
+  const w = window.open("", "_blank");
+  if (!w){ say("Your browser blocked the print window. Allow pop-ups for this page and try again."); return; }
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${fileName().replace(/\.pdf$/, "")}</title><style>@page{size:A4;margin:10mm}body{margin:0}</style></head><body>${reportHtml()}<script>setTimeout(()=>print(),300)<\/script></body></html>`);
+  w.document.close();
+}
+async function exportPdf(){
+  if (!(S.name || "").trim()){ say("Add your name at the top first, so your teacher knows whose workbook this is."); $("#stuName").focus(); return; }
+  const unchecked = AUTO.filter(a => !S.first[a.id]).length;
+  const btn = $("#exportBtn"); btn.disabled = true; btn.textContent = "Making your PDF…";
+  const host = document.createElement("div"); host.style.cssText = "position:fixed;left:-10000px;top:0;width:190mm;background:#fff"; host.innerHTML = reportHtml(); document.body.appendChild(host);
+  try {
+    if (!window.html2pdf) throw new Error("no html2pdf");
+    /* pack the report blocks into A4-sized page boxes, then render one box per PDF page (no slicing through text) */
+    const root = host.firstElementChild, kids = [...root.children], maxH = 270 * host.offsetWidth / 190, pages = [];
+    const newPage = () => { const p = document.createElement("div"); p.style.cssText = root.style.cssText + ";width:190mm;background:#fff"; host.appendChild(p); pages.push(p); return p; };
+    let cur = newPage();
+    kids.forEach(k => {
+      cur.appendChild(k);
+      if (cur.offsetHeight > maxH && cur.children.length > 1){
+        const move = [k], prev = k.previousElementSibling;
+        if (prev && prev.dataset.keep && cur.children.length > 2) move.unshift(prev);
+        cur = newPage(); move.forEach(m => cur.appendChild(m));
+      }
+    });
+    root.remove();
+    const opt = {margin:[8, 10, 8, 10], filename:fileName(), image:{type:"jpeg", quality:.92}, html2canvas:{scale:2, useCORS:true, backgroundColor:"#ffffff"}, jsPDF:{unit:"mm", format:"a4", orientation:"portrait"}};
+    let w = html2pdf().set(opt).from(pages[0]).toPdf();
+    pages.slice(1).forEach(p => { w = w.get("pdf").then(pdf => { pdf.addPage(); }).from(p).toContainer().toCanvas().toPdf(); });
+    await w.save();
+    say(unchecked ? `PDF downloaded. Note: ${unchecked} auto-marked activities were not checked, so they score 0.` : "PDF downloaded. Attach it to the Teams assignment.");
+  } catch(err){ console.warn(err); printReport(); }
+  host.remove(); btn.disabled = false; btn.textContent = "⬇ Export to PDF";
+}
+
+/* ------------------------------------------------------------- teacher */
+async function teacherUnlock(code){
+  const E = window.TEACHER_ENC, b = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0)), te = new TextEncoder();
+  const km = await crypto.subtle.importKey("raw", te.encode(code.trim().toUpperCase()), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:te.encode(E.salt), iterations:100000, hash:"SHA-256"}, km, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:b(E.iv)}, key, b(E.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function teacherBar(){
+  const bar = document.createElement("div"); bar.id = "tbar";
+  bar.innerHTML = `<div class="wrap"><span>TEACHER VERSION</span><input id="tcode" placeholder="Teacher code" autocomplete="off"><button class="btn" id="tgo">Unlock</button><span id="tmsg"></span></div>`;
+  $("nav.sticky").before(bar);
+  const go = async () => {
+    try {
+      const M = await teacherUnlock($("#tcode").value);
+      Object.entries(M).forEach(([id, html]) => { const m = $(`[data-model="${id}"] div`); if (m) m.innerHTML = html; });
+      S.tcode = $("#tcode").value; save();
+      bar.firstElementChild.innerHTML = `<span>TEACHER TOOLS</span><button class="btn" id="tmod">Show model answers</button><button class="btn" id="tfill">Fill auto-marked answers</button><button class="btn" id="tclear">Clear answers</button>`;
+      $("#tmod").onclick = () => { const on = document.body.classList.toggle("models"); $("#tmod").textContent = on ? "Hide model answers" : "Show model answers"; };
+      $("#tfill").onclick = () => { AUTO.forEach(a => { if (S.first[a.id]) return; if (a.type === "order"){ S.order[a.id] = a.steps.map((_, i) => i); } else parts(a).forEach(p => { S.val[p.key] = p.ans; }); check(a); }); saveNow(); location.reload(); };
+      $("#tclear").onclick = () => { const t = S.tcode; S = {val:{}, first:{}, order:{}, tcode:t}; saveNow(); location.reload(); };
+    } catch(e){ $("#tmsg").textContent = "That code is not right."; }
+  };
+  $("#tgo").onclick = go; $("#tcode").addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+  if (S.tcode){ $("#tcode").value = S.tcode; go(); }
+}
+
+build(); wire();
+$("#exportBtn").addEventListener("click", exportPdf);
+$("#printBtn").addEventListener("click", printReport);
+$("#wipeBtn").addEventListener("click", () => { if (confirm("Clear every answer in this workbook? This cannot be undone.")){ try { localStorage.removeItem(KEY); } catch(e){} S = {}; removeEventListener("pagehide", saveNow); location.reload(); } });
+if (TEACHER) teacherBar();
+</script>
+</body>
+</html>
