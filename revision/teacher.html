@@ -384,6 +384,29 @@ F:[
 ],
 };
 SECTIONS.forEach(s => s.acts.push(...(SHADOW[s.id] || [])));
+/* PageRank worked calculation (4 pages) */
+SECTIONS.find(s => s.id === "F").acts.push({ id:"fp1", type:"typed", num:true, title:"Calculate PageRank", howto:"One iteration. Every page starts with a PageRank of 1 and d = 0.85. A calculator is fine.",
+  code:"Links: A→B, A→C, B→C, C→A, D→C. Every page starts at 1, d = 0.85.\nPR(page) = (1 − d) + d × (sum of PR(T) ÷ C(T) for each page T that links to it)\nWorked example: PR(B) = 0.15 + 0.85 × (1 ÷ 2) = 0.575",
+  fig:`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:center;margin-bottom:12px">
+<svg viewBox="0 0 440 250" role="img" aria-label="Four web pages. A links to B and C. B links to C. C links to A. D links to C." style="width:100%;max-width:440px;height:auto">
+<defs><marker id="prArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#163351"/></marker></defs>
+<g stroke="#163351" stroke-width="2.5" fill="none" marker-end="url(#prArrow)">
+<path d="M108,55 L272,55"/><path d="M95,84 L172,178"/><path d="M285,84 L228,172"/><path d="M158,186 L81,92"/><path d="M342,200 L232,200"/></g>
+<g font-family="Georgia,serif" font-size="26" text-anchor="middle">
+<circle cx="80" cy="55" r="27" fill="#0A1B2E"/><text x="80" y="64" fill="#fff">A</text>
+<circle cx="300" cy="55" r="27" fill="#0A1B2E"/><text x="300" y="64" fill="#fff">B</text>
+<circle cx="200" cy="200" r="27" fill="#C89B3C"/><text x="200" y="209" fill="#0A1B2E">C</text>
+<circle cx="370" cy="200" r="27" fill="#0A1B2E"/><text x="370" y="209" fill="#fff">D</text></g>
+</svg>
+<div><pre class="code" style="white-space:pre-wrap;margin-bottom:10px">PR(page) = (1 − d) + d × ( PR(T1)/C(T1) + … )
+T = a page that links to it
+C(T) = number of links leaving T</pre>
+<div class="tip" style="margin:0"><b class="tag">WORKED EXAMPLE · PAGE B</b>Only A links to B, and A has 2 outbound links.<br><b>PR(B) = 0.15 + 0.85 × (1 ÷ 2) = 0.575</b></div></div></div>`,
+  items:[
+    ["How many outbound links does page A have? This is C(A).",["2"],"A links to B and to C."],
+    ["Calculate the PageRank of page C.",["2.275","2.28"],"A, B and D link to C: 0.15 + 0.85 × (1 ÷ 2 + 1 ÷ 1 + 1 ÷ 1) = 0.15 + 0.85 × 2.5 = 2.275."],
+    ["Calculate the PageRank of page D.",["0.15"],"No page links to D, so only the (1 − d) part is left: 0.15 + 0.85 × 0 = 0.15."],
+  ]});
 const RAG_OPTS = ["Red: I need to relearn this","Amber: I know parts of it","Green: I am confident"];
 
 
@@ -409,7 +432,7 @@ const sortOpts = o => [...new Set(o)].sort((x, y) => x.localeCompare(y));
 /* each auto activity as a list of parts: {key, ans, label} */
 function parts(a){
   if (a.type === "sel") return a.items.map((it, i) => ({key:`${a.id}-${i}`, ans:it[1], label:it[0], why:it[2]}));
-  if (a.type === "typed") return a.items.map((it, i) => ({key:`${a.id}-${i}`, ans:it[1][0], accept:it[1], label:it[0], why:it[2]}));
+  if (a.type === "typed") return a.items.map((it, i) => ({key:`${a.id}-${i}`, ans:it[1][0], accept:it[1], num:a.num, label:it[0], why:it[2]}));
   if (a.type === "cloze") return a.parts.filter(p => typeof p !== "string").map((p, i) => ({key:`${a.id}-${i}`, ans:p[0]}));
   if (a.type === "order") return a.steps.map((t, i) => ({key:`${a.id}-${i}`, ans:i, label:t}));
   return [];
@@ -418,7 +441,7 @@ const total = a => parts(a).length;
 function orderOf(a){ return S.order[a.id] || a.start; }
 function results(a){
   if (a.type === "order") return orderOf(a).map((v, i) => v === i);
-  return parts(a).map(p => p.accept ? p.accept.map(norm).includes(norm(S.val[p.key])) : S.val[p.key] === p.ans);
+  return parts(a).map(p => p.num ? p.accept.some(x => Math.abs(parseFloat(S.val[p.key]) - parseFloat(x)) < 1e-9) : p.accept ? p.accept.map(norm).includes(norm(S.val[p.key])) : S.val[p.key] === p.ans);
 }
 function firstScore(a){ const f = S.first[a.id]; return [f ? f.filter(Boolean).length : 0, total(a)]; }
 const sumScores = list => list.reduce((s, a) => { const r = firstScore(a); return [s[0] + r[0], s[1] + r[1]]; }, [0, 0]);
@@ -434,7 +457,7 @@ function actBody(a){
     let k = 0;
     h += (a.pre ? `<pre class="code">${esc(a.pre)}</pre>` : "") + `<p class="para">` + a.parts.map(p => typeof p === "string" ? esc(p) : selectHtml(`${a.id}-${k++}`, sortOpts(p))).join("") + `</p>`;
   } else if (a.type === "typed"){
-    h += `<pre class="code">${esc(a.code)}</pre><table class="grid"><thead><tr><th>Question</th><th>Your answer</th></tr></thead><tbody>`
+    h += (a.fig || `<pre class="code">${esc(a.code)}</pre>`) + `<table class="grid"><thead><tr><th>Question</th><th>Your answer</th></tr></thead><tbody>`
       + a.items.map((it, i) => `<tr><td>${"abc"[i]}) ${it[0]}<div class="why" data-why="${a.id}-${i}"></div></td><td class="ans"><input class="line mono" data-val="${a.id}-${i}" autocomplete="off" spellcheck="false"></td></tr>`).join("") + `</tbody></table>`;
   } else if (a.type === "order"){
     h += `<ol class="order" data-order="${a.id}"></ol><div class="why" data-why="${a.id}"></div>`;
