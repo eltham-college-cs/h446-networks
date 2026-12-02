@@ -395,8 +395,8 @@ let S = {};
 try { S = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { S = {}; }
 S.val = S.val || {}; S.first = S.first || {}; S.order = S.order || {};
 let saveT = null;
-function save(){ clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }, 120); }
-function saveNow(){ clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+function save(){ if (TEACHER) return; clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }, 120); }
+function saveNow(){ if (TEACHER) return; clearTimeout(saveT); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 addEventListener("pagehide", saveNow);
 
 const ACTS = SECTIONS.flatMap(s => s.acts.map(a => (a.sec = s.id, a)));
@@ -623,23 +623,35 @@ async function teacherUnlock(code){
   const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:b(E.iv)}, key, b(E.ct));
   return JSON.parse(new TextDecoder().decode(pt));
 }
+function toText(h){
+  const x = document.createElement("textarea");
+  x.innerHTML = String(h || "").replace(/<pre>([\s\S]*?)<\/pre>/g, "$1\n\n").replace(/<br>/g, "\n").replace(/<li>/g, "• ").replace(/<\/li>\n?/g, "\n").replace(/<\/?ul>/g, "\n").replace(/<\/?(b|i|ul|li|pre|code|span)\b[^>]*>/g, "");
+  return x.value.replace(/\n{3,}/g, "\n\n").trim();
+}
 function teacherBar(){
+  let code = ""; try { code = JSON.parse(localStorage.getItem(KEY) || "{}").tcode || ""; } catch(e){}
   const bar = document.createElement("div"); bar.id = "tbar";
-  bar.innerHTML = `<div class="wrap"><span>TEACHER VERSION</span><input id="tcode" placeholder="Teacher code" autocomplete="off"><button class="btn" id="tgo">Unlock</button><span id="tmsg"></span></div>`;
+  bar.innerHTML = `<div class="wrap"><span>TEACHER VERSION</span><input id="tcode" placeholder="Teacher code" autocomplete="off"><button class="btn" id="tgo">Show answers</button><span id="tmsg">Enter the teacher code to fill in every correct answer.</span></div>`;
   $("nav.sticky").before(bar);
   const go = async () => {
-    try {
-      const M = await teacherUnlock($("#tcode").value);
-      Object.entries(M).forEach(([id, html]) => { const m = $(`[data-model="${id}"] div`); if (m) m.innerHTML = html; });
-      S.tcode = $("#tcode").value; save();
-      bar.firstElementChild.innerHTML = `<span>TEACHER TOOLS</span><button class="btn" id="tmod">Show model answers</button><button class="btn" id="tfill">Fill auto-marked answers</button><button class="btn" id="tclear">Clear answers</button>`;
-      $("#tmod").onclick = () => { const on = document.body.classList.toggle("models"); $("#tmod").textContent = on ? "Hide model answers" : "Show model answers"; };
-      $("#tfill").onclick = () => { AUTO.forEach(a => { if (S.first[a.id]) return; if (a.type === "order"){ S.order[a.id] = a.steps.map((_, i) => i); } else parts(a).forEach(p => { S.val[p.key] = p.ans; }); check(a); }); saveNow(); location.reload(); };
-      $("#tclear").onclick = () => { const t = S.tcode; S = {val:{}, first:{}, order:{}, tcode:t}; saveNow(); location.reload(); };
-    } catch(e){ $("#tmsg").textContent = "That code is not right."; }
+    let M;
+    try { M = await teacherUnlock($("#tcode").value); } catch(e){ $("#tmsg").textContent = "That code is not right."; return; }
+    try { localStorage.setItem(KEY, JSON.stringify({tcode:$("#tcode").value})); } catch(e){}
+    AUTO.forEach(a => {
+      if (a.type === "order") S.order[a.id] = a.steps.map((_, i) => i);
+      else parts(a).forEach(p => { S.val[p.key] = p.ans; const el = $(`[data-val="${p.key}"]`); if (el) el.value = p.ans; });
+      S.first[a.id] = results(a); lock(a); $("#fb-" + a.id).textContent = "Correct answers shown";
+    });
+    WRIT.forEach(a => (a.type === "plan" ? a.boxes.map(b => `${a.id}-${b[0]}`) : [a.id]).forEach(k => {
+      const t = toText(M[k]), el = $(`[data-val="${k}"]`); S.val[k] = t;
+      if (el){ el.value = t; el.style.whiteSpace = "pre-wrap"; el.style.height = "auto"; el.style.height = (el.scrollHeight + 8) + "px"; }
+    }));
+    const g = $('[data-model="g1"]'); if (g && M.g1){ g.querySelector("div").innerHTML = M.g1; g.style.display = "block"; }
+    S.name = "Teacher copy: model answers"; $("#stuName").value = S.name; progress();
+    bar.firstElementChild.innerHTML = `<span>TEACHER VERSION · every correct answer and mark point is filled in. Export to PDF for a printable mark scheme.</span>`;
   };
   $("#tgo").onclick = go; $("#tcode").addEventListener("keydown", e => { if (e.key === "Enter") go(); });
-  if (S.tcode){ $("#tcode").value = S.tcode; go(); }
+  if (code){ $("#tcode").value = code; go(); }
 }
 
 build(); wire();
