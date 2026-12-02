@@ -319,6 +319,70 @@ document.write("Low: " + low);`,
   ]},
 ];
 
+/* Shadow questions: modelled on OCR ExamBuilder items for these topics (new wording and contexts) */
+const sh = (id, marks, topic, q, rows, extra) => Object.assign({id, type:"written", marks, title:"Shadow question: " + topic, q, rows:rows || 3, hint:"Exam-style. " + marks + (marks === 1 ? " mark: one clear point." : " marks: make " + marks + " separate points.")}, extra || {});
+const SHADOW = {
+A:[
+  { id:"as1", type:"cloze", title:"Shadow question: agile", parts:[
+    "In an agile project the software is built in a series of ",["iterations","stages that are never revisited","risk assessments"],". Each short, time-boxed cycle is called a ",["sprint","spiral","milestone review"],". Working software is delivered ",["frequently","once, at the end","only after sign-off of the design"],", and the plan is adjusted using feedback from ",["stakeholders","the compiler","the hardware supplier"],"."]},
+  sh("as2", 2, "extreme programming", "<b>State two features of extreme programming.</b>"),
+  sh("as3", 3, "RAD", "<b>Describe how prototypes are used in rapid application development.</b>", 4),
+  sh("as4", 2, "waterfall", "A client expects to change their mind about the features of a new app during the project.<br><b>Explain one reason why the waterfall model is a poor choice.</b>"),
+],
+B:[
+  sh("bs1", 1, "protocol", "<b>State what is meant by a protocol.</b>", 2),
+  sh("bs2", 2, "why protocols matter", "A phone and a wireless printer are made by different companies.<br><b>Explain why protocols are needed for the phone to print a document.</b>"),
+  sh("bs3", 2, "WAN", "<b>Describe what is meant by a wide area network (WAN).</b>"),
+  sh("bs4", 3, "switch", "<b>Describe how a switch delivers data to the correct computer on a LAN.</b>", 4),
+  sh("bs5", 2, "joining networks", "A school’s LAN is connected to the internet.<br><b>Name the device that makes this connection and state what it does.</b>"),
+  sh("bs6", 2, "IP address", "<b>Describe what an IP address is.</b>"),
+],
+C:[
+  sh("cs1", 2, "transport layer", "<b>Describe the purpose of the transport layer in the TCP/IP stack.</b>"),
+  sh("cs2", 2, "layering", "<b>Give two benefits of splitting network protocols into layers.</b>"),
+  sh("cs3", 3, "DNS", "A customer types the address of an online shop into a browser.<br><b>Describe how DNS is used to find the shop’s web server.</b>", 4),
+  sh("cs4", 3, "packet switching", "<b>Describe how a file is sent across a network using packet switching.</b>", 4),
+  sh("cs5", 2, "packet vs circuit", "<b>Explain one advantage of packet switching over circuit switching.</b>"),
+],
+D:[
+  sh("ds1", 2, "SQL injection", "A website builds this query from the text typed into a search box:<br><code>SELECT * FROM members WHERE surname = '</code><i>typed text</i><code>'</code><br>A visitor types <code>x'; DROP TABLE members; --</code><br><b>Describe what happens when the query runs.</b>"),
+  sh("ds2", 2, "firewall", "<b>Describe how a firewall protects a network.</b>"),
+  sh("ds3", 2, "encrypted login", "<b>Explain why the login page of an online game should use encryption.</b>"),
+  sh("ds4", 2, "proxy", "<b>Describe how a proxy server can make a school network more secure.</b>"),
+],
+E:[
+  { id:"es1", type:"typed", title:"Shadow question: trace the function", howto:"Trace by hand. State what each call returns.",
+    code:`function points(n) {
+  let t = 0;
+  for (let i = 1; i <= n; i++) {
+    t = t + i * 10;
+  }
+  return t;
+}`, items:[
+    [c("points(1)"),["10"],"One pass: 0 + 1 × 10."],
+    [c("points(2)"),["30"],"10 + 2 × 10."],
+    [c("points(3)"),["60"],"30 + 3 × 10."],
+  ]},
+  sh("es2", 2, "id and class", "<b>State the difference between an id and a class in HTML and CSS.</b>"),
+  sh("es3", 3, "image as a link", "<b>Write the HTML</b> to show the image <code>logo.png</code> so that clicking it opens <code>home.html</code>.", 4, {code:true}),
+  sh("es4", 3, "CSS for an id", "<b>Write a CSS rule</b> so the element with the id <code>notice</code> has blue text in the Arial font.", 4, {code:true}),
+  sh("es5", 2, "the head", "<b>Explain what these two lines do.</b>", 3, {pre:`<head>
+  <title>Chess Club</title>
+  <link rel="stylesheet" href="club.css">
+</head>`}),
+  sh("es6", 3, "ordered list", "<b>Write the HTML</b> for a numbered list of the three items Sign up, Pay, Play, where the text Sign up is a link to <code>join.html</code>.", 6, {code:true}),
+  sh("es7", 2, "external style sheet", "<b>Explain one benefit of using an external style sheet instead of inline styles.</b>"),
+  sh("es8", 2, "limits of JavaScript", "A page uses JavaScript to show “Good morning” or “Good evening” from the time on the visitor’s computer.<br><b>State two reasons why the correct message might not appear.</b>"),
+],
+F:[
+  sh("fs1", 2, "PageRank", "<b>State two factors that affect the PageRank of a web page.</b>"),
+  sh("fs2", 2, "web crawler", "<b>Describe what a web crawler does.</b>"),
+  sh("fs3", 1, "client-side", "<b>State what is meant by client-side processing.</b>", 2),
+  sh("fs4", 2, "server-side check", "A review form checks in the browser that a score is between 1 and 5.<br><b>Explain why the score must also be checked on the server.</b>"),
+  sh("fs5", 3, "JavaScript validation", "An address form is validated by JavaScript in the browser.<br><b>Explain one benefit of this for the company, and one limitation.</b>", 4),
+],
+};
+SECTIONS.forEach(s => s.acts.push(...(SHADOW[s.id] || [])));
 const RAG_OPTS = ["Red: I need to relearn this","Amber: I know parts of it","Green: I am confident"];
 
 
