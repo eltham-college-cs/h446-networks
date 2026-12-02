@@ -407,6 +407,16 @@ C(T) = number of links leaving T</pre>
     ["Calculate the PageRank of page C.",["2.275","2.28"],"A, B and D link to C: 0.15 + 0.85 × (1 ÷ 2 + 1 ÷ 1 + 1 ÷ 1) = 0.15 + 0.85 × 2.5 = 2.275."],
     ["Calculate the PageRank of page D.",["0.15"],"No page links to D, so only the (1 − d) part is left: 0.15 + 0.85 × 0 = 0.15."],
   ]});
+/* Slide decks where each section was taught */
+const SLIDES = {
+A:[["Systems analysis methods (lesson 1)","https://slides.com/gig409/year-12-test-feedback-systems-analysis-methods-lesson-1-ocr-h446-1-2-1-2-3?token=uXQ8D62h"],["Agile, XP and RAD (lesson 2)","https://slides.com/gig409/year-12-agile-xp-and-rad-lesson-2-first-half-ocr-h446-1-2-3?token=ikq6aOIi"]],
+B:[["Fundamentals of networking","https://slides.com/gig409/year-12-fundamentals-of-networking-lesson-1-of-5-ocr-h446-1-3-3?token=MSLXTpdP"],["Standards and protocols","https://slides.com/gig409/year-12-standards-and-protocols-lesson-2-of-5-ocr-h446-1-3-3?token=X78lCw-F"]],
+C:[["The internet: TCP/IP, DNS and switching","https://slides.com/gig409/year-12-the-internet-tcp-ip-dns-and-switching-lesson-3-of-3-ocr-h446-1-3-3?token=ODIHynBn"]],
+D:[["Network security and threats","https://slides.com/gig409/year-12-network-security-and-threats-lesson-4-ocr-h446-1-3-3?token=3wxfLEj9"]],
+E:[["Web technologies 1: HTML, CSS and JavaScript","https://slides.com/gig409/web-technologies-1-html-css-and-javascript?token=wsPgq3SR"],["Web technologies 2: logic, debugging and the exam","https://slides.com/gig409/web-technologies-2-logic-debugging-and-the-exam?token=kENsOC96"]],
+F:[["Search engines: indexing and PageRank","https://slides.com/gig409/year-12-search-engines-indexing-and-pagerank-ocr-h446-1-3-4?token=gB0bpF7H"],["PageRank revisited and server vs client-side","https://slides.com/gig409/year-12-pagerank-revisited-and-server-vs-client-side-processing-ocr-h446-1-3-4?token=wCvQk1B0"]],
+G:[["Network security and threats","https://slides.com/gig409/year-12-network-security-and-threats-lesson-4-ocr-h446-1-3-3?token=3wxfLEj9"]],
+};
 const RAG_OPTS = ["Red: I need to relearn this","Amber: I know parts of it","Green: I am confident"];
 
 
@@ -480,6 +490,7 @@ function build(){
     const auto = s.acts.filter(a => AUTO.includes(a)).reduce((n, a) => n + total(a), 0), wr = s.acts.filter(a => WRIT.includes(a)).reduce((n, a) => n + a.marks, 0);
     h += `<div class="strip" id="sec-${s.id}"><div class="letter">${s.id}</div><h2>${s.title}</h2><div class="meta">${s.spec}${auto ? ` · ${auto} auto-marked` : ""} · ${wr} teacher-marked</div></div>`;
     h += `<div class="tip"><b class="tag">EXAMINER TIP</b>${s.tip}</div>`;
+    h += `<p class="howto" style="margin:-4px 0 14px"><b style="color:#163351">Need a reminder? Slides for this section:</b> ` + (SLIDES[s.id] || []).map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join(" · ") + `</p>`;
     s.acts.forEach((a, i) => {
       const w = WRIT.includes(a);
       h += `<section class="act" id="act-${a.id}"><header><span class="num">${s.id}${i + 1}</span><h3>${a.title}</h3><span class="pill${w ? " t" : ""}">${w ? "TEACHER-MARKED" : "AUTO-MARKED · FIRST TRY COUNTS"}</span><span class="marks">[${w ? a.marks : total(a)} mark${(w ? a.marks : total(a)) === 1 ? "" : "s"}]</span></header>${actBody(a)}</section>`;
